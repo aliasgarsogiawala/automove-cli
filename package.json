@@ -1,0 +1,27 @@
+{
+  "name": "automove",
+  "version": "1.0.0",
+  "description": "Keeps your screen awake by nudging the cursor every few seconds. Run it, Ctrl+C when done.",
+  "main": "src/index.js",
+  "bin": {
+    "automove": "./bin/automove"
+  },
+  "scripts": {
+    "start": "node bin/automove"
+  },
+  "keywords": [
+    "automove",
+    "keepawake",
+    "screen",
+    "sleep",
+    "cursor",
+    "mouse",
+    "idle"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "robotjs": "^0.6.0"
+  }
+}

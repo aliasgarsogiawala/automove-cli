@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+
+const { program } = require("commander");
+const { start } = require("../src/index");
+
+program
+  .name("automove")
+  .description("Keeps your screen awake by nudging the cursor. Ctrl+C to stop.")
+  .option("-i, --interval <seconds>", "seconds between each nudge", (v) => {
+    const n = parseFloat(v);
+    if (isNaN(n) || n <= 0) {
+      console.error("--interval must be a positive number");
+      process.exit(1);
+    }
+    return n;
+  }, 5)
+  .option("-r, --radius <pixels>", "how many pixels to nudge", (v) => {
+    const n = parseInt(v, 10);
+    if (isNaN(n) || n <= 0) {
+      console.error("--radius must be a positive integer");
+      process.exit(1);
+    }
+    return n;
+  }, 5)
+  .parse(process.argv);
+
+const { interval, radius } = program.opts();
+start({ interval, radius });
